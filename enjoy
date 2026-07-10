@@ -1,0 +1,47 @@
+you just need one line 
+first open Powershell
+Then paste this
+# Spicetify extension installer
+
+$confirm = Read-Host "This extension will commit changes to your Spicetify/Spotify. Continue? (Y/N)"
+
+if ($confirm -notmatch "^[Yy]$") {
+    Write-Host "Cancelled."
+    exit
+}
+
+$extensionName = "levelxp.js"
+$downloadUrl = "https://raw.githubusercontent.com/deathstarr112-png/levelxp.js/main/levelxp.js"
+
+# Spicetify extension folder
+$spicetifyFolder = "$env:APPDATA\spicetify\Extensions"
+
+# Create folder if missing
+if (!(Test-Path $spicetifyFolder)) {
+    New-Item -ItemType Directory -Path $spicetifyFolder | Out-Null
+}
+
+$destination = Join-Path $spicetifyFolder $extensionName
+
+Write-Host "Downloading extension..."
+
+try {
+    Invoke-WebRequest -Uri $downloadUrl -OutFile $destination
+    Write-Host "Downloaded to:"
+    Write-Host $destination
+}
+catch {
+    Write-Host "Download failed."
+    exit 1
+}
+
+Write-Host "Adding extension to Spicetify..."
+
+spicetify config extensions $extensionName
+
+Write-Host "Applying Spicetify changes..."
+
+spicetify apply
+
+Write-Host "Done! levelxp.js has been installed."
+and then there you go Enjoy
